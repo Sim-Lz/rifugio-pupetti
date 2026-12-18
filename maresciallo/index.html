@@ -62,7 +62,7 @@ var API = 'https://maresciallo.rifugio-pupetti.workers.dev';
 if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') API = location.origin;
 
 var $ = function (id) { return document.getElementById(id); };
-var codice = localStorage.getItem('rp-codice') || '', modo = 'domanda', visti = 0, stato = null, attesa = false;
+var codice = localStorage.getItem('rp-codice') || '', modo = 'domanda', visti = 0, ultimoId = 0, stato = null, attesa = false;
 
 function chiama(percorso, corpo) {
   return fetch(API + percorso, {
@@ -83,10 +83,12 @@ function bolla(m) {
 function disegna(s) {
   stato = s;
   var l = $('lista'), giu = l.scrollHeight - l.scrollTop - l.clientHeight < 80;
-  for (var i = visti; i < s.storico.length; i++) l.appendChild(bolla(s.storico[i]));
-  if (s.storico.length < visti) { l.innerHTML = ''; s.storico.forEach(function (m) { l.appendChild(bolla(m)); }); }
-  if (s.storico.length !== visti && (giu || visti === 0)) l.scrollTop = l.scrollHeight;
-  visti = s.storico.length;
+  // i messaggi nuovi si riconoscono dall'id: lo storico tiene al massimo 400 messaggi e toglie i più vecchi
+  var max = s.storico.length ? s.storico[s.storico.length - 1].id : 0, prima = ultimoId;
+  if (max < ultimoId) { l.innerHTML = ''; ultimoId = 0; }
+  s.storico.forEach(function (m) { if (m.id > ultimoId) l.appendChild(bolla(m)); });
+  if (max !== prima && (giu || visti === 0)) l.scrollTop = l.scrollHeight;
+  ultimoId = max; visti = s.storico.length;
   $('domanda').style.display = s.domanda ? 'block' : 'none';
   $('dtesto').textContent = s.domanda || '';
   $('m-risp').style.display = s.domanda ? '' : 'none';
@@ -132,11 +134,11 @@ function regia(s) {
   if (r.dataset.pronto) { r.querySelector('#rfase').textContent = 'fase ' + s.fase; return; }
   r.dataset.pronto = 1; r.style.display = 'flex';
   r.innerHTML = '<b>Regia</b> <span id="rfase">fase ' + s.fase + '</span>' +
-    '<select id="rsel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">6 dopo G4</option></select><button id="rvai">Porta a fase</button>' +
+    '<select id="rsel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">6 dopo G4</option><option value="8">chiuso</option></select><button id="rvai">Porta a fase</button>' +
     '<input id="rmsg" placeholder="Messaggio del maresciallo" style="flex:1;min-width:140px"><button id="rinv">Invia</button><button id="razz">Azzera</button>';
   $('rvai').onclick = function () { if (confirm('Portare la partita alla fase scelta?')) chiama('/api/regia', { azione: 'fase', valore: $('rsel').value }).then(disegna); };
   $('rinv').onclick = function () { var t = $('rmsg').value.trim(); if (t) chiama('/api/regia', { azione: 'messaggio', testo: t }).then(function (x) { $('rmsg').value = ''; disegna(x); }); };
-  $('razz').onclick = function () { if (confirm('Cancellare tutta la partita e ripartire dalla lettera?')) chiama('/api/regia', { azione: 'azzera' }).then(function (x) { visti = 0; $('lista').innerHTML = ''; disegna(x); }); };
+  $('razz').onclick = function () { if (confirm('Cancellare tutta la partita e ripartire dalla lettera?')) chiama('/api/regia', { azione: 'azzera' }).then(function (x) { visti = 0; ultimoId = 0; $('lista').innerHTML = ''; disegna(x); }); };
 }
 $('entra').onclick = entra;
 $('codice').onkeydown = function (e) { if (e.key === 'Enter') entra(); };
