@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>La natura intorno al rifugio · Rifugio Pupetti</title><style>body{margin:0;font:17px/1.55 Georgia,serif;background:#f6f2e7;color:#2a2620}main{max-width:620px;margin:0 auto;padding:26px 20px 40px}small{font:12px sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c58f3d}h1{color:#2f4a3a;font-size:28px;margin:2px 0 12px}h2{color:#2f4a3a;font-size:19px;margin:22px 0 6px}a.t{font:14px sans-serif;color:#2f4a3a}#contenuto{display:none}.chiusa{margin:40px 0;padding:22px;border:1px dashed #b9b09b;border-radius:10px;text-align:center;color:#6b655a;font:16px/1.5 sans-serif}.sp{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid #e3dccb;padding:9px 0}.sp i{color:#2f4a3a;font-weight:bold;min-width:9.5em}svg{width:100%;height:auto;background:#fffdf7;border:1px solid #d9d1bd;border-radius:8px;margin:6px 0}li{margin:4px 0}</style></head><body><main><a class="t" href="../">← Rifugio Pupetti</a><br><small>Rifugio Pupetti · Natura</small><h1>La natura intorno al rifugio</h1>
+<div id="contenuto">
+<p>Il bosco e le praterie intorno al Borgo sono casa di molti animali. Quelli che vedrete più spesso, con il loro nome scientifico:</p>
+<div class="sp"><i>Phoenicurus</i><span>codirosso: la coda color ruggine che vibra sui tetti degli chalet.</span></div>
+<div class="sp"><i>Troglodytes</i><span>scricciolo: piccolissimo, con la coda dritta e un canto fortissimo.</span></div>
+<div class="sp"><i>Parus</i><span>cinciallegra: petto giallo, cravatta nera, sempre in movimento.</span></div>
+<div class="sp"><i>Dryocopus</i><span>picchio nero: si sente tamburellare nel bosco.</span></div>
+<div class="sp"><i>Lyrurus</i><span>gallo forcello: d'inverno si rifugia sotto la neve.</span></div>
+<div class="sp"><i>Rupicapra</i><span>camoscio: all'alba sulle creste sopra le piste.</span></div>
+<p>I nostri chalet portano i nomi dei primi tre: Codirossi, Scriccioli e Cinciallegre.</p>
+</div>
+<div id="chiusa" class="chiusa">Pagina in aggiornamento.<br>Riprovate più tardi.</div>
+<script>
+(function(){var c=document.getElementById('contenuto'),k=document.getElementById('chiusa');
+function prova(){fetch('https://maresciallo.rifugio-pupetti.workers.dev/api/fase',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(d.fase>=2){c.style.display='block';k.style.display='none'}else setTimeout(prova,30000)}).catch(function(){setTimeout(prova,15000)})}
+prova()})();
+</script>
+</main></body></html>
