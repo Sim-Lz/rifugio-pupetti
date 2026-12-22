@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Archivio reperti digitali</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 'Titillium Web','Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#e4e7ec;color:#1a2233}
+.app{max-width:760px;margin:0 auto;min-height:100vh;background:#f5f6f8;position:relative;overflow:hidden}
+.app:before{content:"RISERVATO";position:fixed;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-28deg);font:800 92px/1 'Segoe UI',sans-serif;letter-spacing:.12em;
+ color:rgba(11,31,58,.035);pointer-events:none;white-space:nowrap}
+.fascia{height:5px;background:linear-gradient(90deg,#0b1f3a 0 70%,#b0132b 70% 100%)}
+.servizio{background:#0b1f3a;color:#c9d3e3;font-size:11.5px;letter-spacing:.06em;display:flex;justify-content:space-between;padding:5px 14px}
+header{background:#fff;padding:12px 14px;display:flex;gap:12px;align-items:center;border-bottom:3px solid #b0132b}
+header svg{flex:0 0 52px;width:52px;height:52px}
+header small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b0132b;font-weight:700}
+header h1{font-size:19px;font-weight:700;line-height:1.15;color:#0b1f3a}
+header p{font-size:12px;color:#5d6880}
+.utente{background:#eef1f6;border-bottom:1px solid #d5dbe5;padding:7px 14px;font-size:12px;color:#44506a;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.utente b{color:#0b1f3a}
+.briciole{padding:10px 14px 0;font-size:12.5px;color:#5d6880}
+.briciole a{color:#1a4f9c;text-decoration:none}
+.box{margin:12px 14px;background:#fff;border:1px solid #cfd6e1;border-top:3px solid #0b1f3a;position:relative}
+.box h2{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#0b1f3a;padding:9px 12px;border-bottom:1px solid #e2e6ed;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stato{font-size:10.5px;letter-spacing:.08em;padding:2px 7px;border-radius:2px;font-weight:700;white-space:nowrap}
+.ok{background:#e3f3e8;color:#1d6b3a;border:1px solid #9fd2b0}
+.lav{background:#fff3d9;color:#8a5a00;border:1px solid #f0cf86}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:#5d6880;background:#f7f8fa;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+th,td{padding:7px 12px;border-bottom:1px solid #edf0f4;vertical-align:top}
+.kv td:first-child{color:#5d6880;width:38%;font-size:12.5px}
+.kv td:last-child{font-weight:600}
+.hash{font:11px/1.35 Consolas,'Courier New',monospace;color:#44506a;word-break:break-all;font-weight:400!important}
+.custodia{list-style:none;padding:6px 12px 10px}
+.custodia li{position:relative;padding:4px 0 6px 18px;font-size:13px;border-left:2px solid #cfd6e1;margin-left:4px}
+.custodia li:before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:#0b1f3a;border:2px solid #fff;box-shadow:0 0 0 1px #0b1f3a}
+.custodia b{color:#0b1f3a}
+.testo{font-size:14px;color:#1a2233}
+.file{padding:10px 12px;border-bottom:1px solid #edf0f4}
+.file .q{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#5d6880;margin-bottom:6px;flex-wrap:wrap}
+.file .q b{color:#0b1f3a;font-family:Consolas,monospace}
+.file audio{width:100%;height:38px}
+.file .tr{margin-top:6px;font-size:13.5px;background:#f7f8fa;border-left:3px solid #b0132b;padding:6px 9px}
+.file .tr small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5d6880;margin-bottom:2px}
+.attesa{padding:12px;font-size:13.5px;color:#6b4a00;background:#fffaf0}
+.barra{height:6px;background:#eef1f6;margin-top:8px;overflow:hidden}.barra i{display:block;height:100%;width:64%;background:repeating-linear-gradient(45deg,#e0a526 0 8px,#f0c35a 8px 16px)}
+.piede{font-size:11px;color:#7a8396;padding:14px 14px 30px;border-top:1px solid #d5dbe5;margin-top:16px;line-height:1.6}
+.indice td{font-size:13.5px}.indice td:first-child{width:34px;font-weight:700;color:#0b1f3a}.indice td:last-child{color:#5d6880;white-space:nowrap;font-size:12.5px}
+.indice a{color:#1a4f9c;text-decoration:none}
+.foto{display:block;padding:10px 12px 4px}.foto img{display:block;width:100%;border:1px solid #cfd6e1}
+.lb{display:none}.lb:target{display:block;position:fixed;inset:0;z-index:999;background:#0d0f14;overflow:auto;-webkit-overflow-scrolling:touch}
+.lb .comandi{position:sticky;top:0;left:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(13,15,20,.92);color:#fff;font-size:13px}
+.lb .comandi a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:5px 10px;margin-left:6px}
+.lb img{display:block;width:100%;height:auto}.lb.zoom img{width:240%;max-width:none}.lb:not(.zoom):target{display:flex;flex-direction:column}.lb:not(.zoom) img{margin:auto 0;max-height:calc(100vh - 50px);object-fit:contain}
+.nota-foto{font-size:12px;color:#5d6880;padding:0 12px 12px}
+.torna{display:inline-block;margin:10px 14px 0;font-size:13px;color:#1a4f9c;text-decoration:none;border:1px solid #c3cee0;background:#fff;padding:5px 10px}
+#contenuto{display:none}#chiusa{max-width:520px;margin:60px auto;padding:22px;border:1px dashed #b9b09b;border-radius:10px;text-align:center;color:#6b655a;font:16px/1.5 -apple-system,'Segoe UI',sans-serif;background:#f6f2e7}</style></head><body><div id="contenuto"><div class="app"><div class="fascia"></div>
+<div class="servizio"><span>Rete interna · accesso protetto</span><span>29/12 · 14:22</span></div>
+<header><svg viewBox="0 0 60 60" ><circle cx="30" cy="30" r="28" fill="none" stroke="#23314f" stroke-width="2"/>
+<circle cx="30" cy="30" r="23" fill="none" stroke="#23314f" stroke-width=".7"/>
+<path d="M30 12 L34 24 L47 24 L36.5 31.5 L40.5 44 L30 36.5 L19.5 44 L23.5 31.5 L13 24 L26 24 Z" fill="#23314f"/>
+<path d="M12 46 L22 38 L28 43 L36 35 L48 46 Z" fill="#fbf8f1" stroke="#23314f" stroke-width="1.2"/></svg><div><small>Carabinieri</small><h1>Archivio reperti digitali</h1><p>Stazione di valle · Sezione indagini</p></div></header>
+<div class="utente"><span>Operatore: <b>Comandante di Stazione</b></span><span>Profilo: lettura fascicolo</span></div>
+<div class="briciole"><a href="#">Fascicoli</a> › <a href="#">RP-2912</a> › Reperti</div>
+<a class="torna" href="../telefono/">‹ Schermata di blocco del reperto</a>
+<div class="box"><h2>Reperti del fascicolo · 2</h2><table class="indice">
+<tr><td><a href="#reperto-1">1</a></td><td><a href="#reperto-1">Telefono del signor Simone</a></td><td>29/12, 07:30</td></tr>
+<tr><td><a href="#reperto-2">2</a></td><td><a href="#reperto-2">Fotografia della bacheca del noleggio sci</a></td><td>29/12, 09:50</td></tr></table></div>
+<div class="box" id="reperto-1"><h2>Reperto 1 · Smartphone <span class="stato ok">ACQUISITO</span></h2>
+<table class="kv">
+<tr><td>Fascicolo</td><td>RP-2912 · morte del signor Simone</td></tr>
+<tr><td>Oggetto</td><td>telefono cellulare del signor Simone, schermo integro</td></tr>
+<tr><td>Luogo del ritrovamento</td><td>guardaroba del ristorante, Rifugio Pupetti</td></tr>
+<tr><td>Data e ora</td><td>29/12, 07:30</td></tr>
+<tr><td>Tipo di estrazione</td><td>copia forense logica</td></tr>
+<tr><td>Impronta SHA-256</td><td class="hash">8745775ef0d66e749b109880a9daf49aa6163a0b9b63e4e688bc4e1817d9adf6</td></tr></table>
+<ul class="custodia">
+<li><b>07:30</b> · ritrovato da un cameriere, in una sacca antipolvere sullo scaffale del guardaroba</li>
+<li><b>07:41</b> · fotografata la schermata di blocco</li>
+<li><b>08:05</b> · sigillato in busta antistatica, sigillo n. 0471</li>
+<li><b>11:40</b> · copia forense eseguita al rifugio per il laboratorio; il telefono resta sigillato in reception</li></ul></div>
+<div class="box"><h2>Messaggi inviati · ultimi 5 <span class="stato ok">ESTRATTI</span></h2>
+<table><tr><th>Data</th><th>A</th><th>Testo</th></tr><tr><td style="white-space:nowrap">27/12</td><td>Pami</td><td class="testo">Sali il 29 sera? Il rifugio è pieno, ma un letto per te ce lo abbiamo già.</td></tr><tr><td style="white-space:nowrap">28/12, 15:15</td><td>Riccardo</td><td class="testo">Domani prima del brindisi lo diciamo insieme al gruppo, del fantacalcio, ok? Si sistema tutto.</td></tr><tr><td style="white-space:nowrap">28/12, 15:58</td><td>Gabriele</td><td class="testo">Scusami ancora. Per un mese non posso, fidati di me.</td></tr><tr><td style="white-space:nowrap">28/12, 18:40</td><td>Margherita</td><td class="testo">Sassolino, stasera critici? Ho una sorpresa per te. Non ora.</td></tr><tr><td style="white-space:nowrap">28/12, 20:50</td><td>Diego</td><td class="testo">Te lo ricompro, giuro. Mi dispiace tantissimo.</td></tr></table></div>
+<div class="box" id="vocali"><h2>Messaggi vocali ricevuti · 4 <span class="stato prima lav">2 IN RECUPERO</span><span class="stato dopo ok">ESTRATTI</span></h2>
+<div class="file"><div class="q"><span>File <b>RP2912-01-A01.opus</b></span><span>ricevuto 28/12, 18:10 · da Emanuele · stato: non ascoltato</span></div><audio controls preload="none" src="audio/vocale-1810.mp3"></audio><div class="tr"><small>Trascrizione d'ufficio</small>«Illustrissimo, lei sa che io non posso parlare attraverso uno schermo. Devo dirle una cosa di persona, questa sera, ammesso che lei voglia concedermi udienza.»</div></div><div class="file"><div class="q"><span>File <b>RP2912-01-A02.opus</b></span><span>ricevuto 28/12, 21:20 · da Emanuele · stato: non ascoltato</span></div><audio controls preload="none" src="audio/vocale-2120.mp3"></audio><div class="tr"><small>Trascrizione d'ufficio</small>«Illustrissimo, attendo udienza.»</div></div>
+<div class="attesa prima">File RP2912-01-A03 e A04, ricevuti il 28/12 alle 21:57 e alle 22:36, da Emanuele, mai ascoltati.<br><b>I file risultano danneggiati: il laboratorio ne sta recuperando l'audio.</b> Saranno pubblicati in questa sezione alla consegna.<div class="barra"><i></i></div></div>
+<div class="dopo"></div></div>
+<div class="box" id="reperto-2"><h2>Reperto 2 · Fotografia <span class="stato ok">ACQUISITO</span></h2>
+<table class="kv">
+<tr><td>Oggetto</td><td>bacheca degli avvisi del noleggio sci, Rifugio Pupetti</td></tr>
+<tr><td>Data e ora dello scatto</td><td>29/12, 09:50</td></tr>
+<tr><td>Modalità</td><td>fotografia d'ufficio, sopralluogo al noleggio</td></tr>
+<tr><td>Impronta SHA-256</td><td class="hash">ecdeccfbf4c9dc92182a937a5103bf66cb7dc141fe1a0e5ab816ec56e61306b7</td></tr></table>
+<a class="foto" href="#foto-intera"><img src="img/bacheca.jpg" alt="Bacheca del noleggio sci"></a>
+<div class="nota-foto">Toccate la fotografia per aprirla a tutto schermo; da lì potete ingrandirla.</div></div>
+<div id="foto-intera" class="lb"><div class="comandi"><span>Reperto 2</span><span><a href="#foto-ingrandita">Ingrandisci</a><a href="#reperto-2">Chiudi ✕</a></span></div><img src="img/bacheca.jpg" alt="Bacheca del noleggio sci"></div>
+<div id="foto-ingrandita" class="lb zoom"><div class="comandi"><span>Reperto 2 · ingrandita</span><span><a href="#foto-intera">Riduci</a><a href="#reperto-2">Chiudi ✕</a></span></div><img src="img/bacheca.jpg" alt="Bacheca del noleggio sci"></div>
+<div class="piede">Documento riservato, per uso d'ufficio. Ogni accesso è registrato.<br>Fascicolo RP-2912 · Stazione di valle</div></div></div><div id="chiusa">Pagina in aggiornamento.<br>Riprovate più tardi.</div><script>(function(){var c=document.getElementById('contenuto'),k=document.getElementById('chiusa'),MIN=2,DOPO=4;
+function mostra(f){c.style.display='block';k.style.display='none';
+if(![].every.call(document.querySelectorAll('div.dopo,span.dopo'),function(e){return e.innerHTML.trim()}))f=0;
+document.querySelectorAll('.dopo').forEach(function(e){e.style.display=f>=DOPO?'':'none'});
+document.querySelectorAll('.prima').forEach(function(e){e.style.display=f>=DOPO?'none':''})}
+function prova(){fetch('https://maresciallo.rifugio-pupetti.workers.dev/api/fase',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(d.fase>=MIN)mostra(d.fase);else setTimeout(prova,30000)}).catch(function(){setTimeout(prova,15000)})}
+prova()})();</script></body></html>
