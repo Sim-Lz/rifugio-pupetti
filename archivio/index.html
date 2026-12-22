@@ -78,7 +78,7 @@ th,td{padding:7px 12px;border-bottom:1px solid #edf0f4;vertical-align:top}
 <div class="box" id="vocali"><h2>Messaggi vocali ricevuti · 4 <span class="stato prima lav">2 IN RECUPERO</span><span class="stato dopo ok">ESTRATTI</span></h2>
 <div class="file"><div class="q"><span>File <b>RP2912-01-A01.opus</b></span><span>ricevuto 28/12, 18:10 · da Emanuele · stato: non ascoltato</span></div><audio controls preload="none" src="audio/vocale-1810.mp3"></audio><div class="tr"><small>Trascrizione d'ufficio</small>«Illustrissimo, lei sa che io non posso parlare attraverso uno schermo. Devo dirle una cosa di persona, questa sera, ammesso che lei voglia concedermi udienza.»</div></div><div class="file"><div class="q"><span>File <b>RP2912-01-A02.opus</b></span><span>ricevuto 28/12, 21:20 · da Emanuele · stato: non ascoltato</span></div><audio controls preload="none" src="audio/vocale-2120.mp3"></audio><div class="tr"><small>Trascrizione d'ufficio</small>«Illustrissimo, attendo udienza.»</div></div>
 <div class="attesa prima">File RP2912-01-A03 e A04, ricevuti il 28/12 alle 21:57 e alle 22:36, da Emanuele, mai ascoltati.<br><b>I file risultano danneggiati: il laboratorio ne sta recuperando l'audio.</b> Saranno pubblicati in questa sezione alla consegna.<div class="barra"><i></i></div></div>
-<div class="dopo"></div></div>
+<div class="dopo" data-riservato="https://maresciallo.rifugio-pupetti.workers.dev/r/archivio/vocali.html"></div></div>
 <div class="box" id="reperto-2"><h2>Reperto 2 · Fotografia <span class="stato ok">ACQUISITO</span></h2>
 <table class="kv">
 <tr><td>Oggetto</td><td>bacheca degli avvisi del noleggio sci, Rifugio Pupetti</td></tr>
@@ -90,9 +90,13 @@ th,td{padding:7px 12px;border-bottom:1px solid #edf0f4;vertical-align:top}
 <div id="foto-intera" class="lb"><div class="comandi"><span>Reperto 2</span><span><a href="#foto-ingrandita">Ingrandisci</a><a href="#reperto-2">Chiudi ✕</a></span></div><img src="img/bacheca.jpg" alt="Bacheca del noleggio sci"></div>
 <div id="foto-ingrandita" class="lb zoom"><div class="comandi"><span>Reperto 2 · ingrandita</span><span><a href="#foto-intera">Riduci</a><a href="#reperto-2">Chiudi ✕</a></span></div><img src="img/bacheca.jpg" alt="Bacheca del noleggio sci"></div>
 <div class="piede">Documento riservato, per uso d'ufficio. Ogni accesso è registrato.<br>Fascicolo RP-2912 · Stazione di valle</div></div></div><div id="chiusa">Pagina in aggiornamento.<br>Riprovate più tardi.</div><script>(function(){var c=document.getElementById('contenuto'),k=document.getElementById('chiusa'),MIN=2,DOPO=4;
+function vedi(si){document.querySelectorAll('.dopo').forEach(function(e){e.style.display=si?'':'none'});
+document.querySelectorAll('.prima').forEach(function(e){e.style.display=si?'none':''})}
+function frammenti(){return Promise.all([].map.call(document.querySelectorAll('[data-riservato]'),function(e){if(e.innerHTML.trim())return 0;
+return fetch(e.getAttribute('data-riservato'),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+if(t.indexOf('data-frammento')<0)throw 0;e.innerHTML=t})}))}
 function mostra(f){c.style.display='block';k.style.display='none';
-if(![].every.call(document.querySelectorAll('div.dopo,span.dopo'),function(e){return e.innerHTML.trim()}))f=0;
-document.querySelectorAll('.dopo').forEach(function(e){e.style.display=f>=DOPO?'':'none'});
-document.querySelectorAll('.prima').forEach(function(e){e.style.display=f>=DOPO?'none':''})}
+if(f<DOPO){vedi(false);if(DOPO<99)setTimeout(prova,30000);return}
+frammenti().then(function(){vedi(true)},function(){vedi(false);setTimeout(prova,30000)})}
 function prova(){fetch('https://maresciallo.rifugio-pupetti.workers.dev/api/fase',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(d.fase>=MIN)mostra(d.fase);else setTimeout(prova,30000)}).catch(function(){setTimeout(prova,15000)})}
 prova()})();</script></body></html>
