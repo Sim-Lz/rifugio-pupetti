@@ -257,7 +257,7 @@ function ora(t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + '
 function bolla(m) {
   var d = document.createElement('div');
   d.className = 'm ' + m.da + (m.risposta ? ' risp' : '') + (m.effimero ? ' effimero' : '');
-  if (m.audio) { var a = document.createElement('audio'); a.controls = true; a.preload = 'metadata'; a.src = m.audio; d.appendChild(a); }
+  if (m.audio) { var a = document.createElement('audio'); a.controls = true; a.preload = 'metadata'; a.src = m.audio.charAt(0) === '/' ? API + m.audio : m.audio; d.appendChild(a); }   // «/r/…»: vocale servito dalla chat, solo dalla fase giusta
   d.appendChild(document.createTextNode(m.testo));
   if (m.da !== 'sistema' && !m.effimero) { var o = document.createElement('span'); o.className = 'o'; o.textContent = ora(m.ora || Date.now()); d.appendChild(o); }
   return d;
