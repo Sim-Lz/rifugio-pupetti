@@ -1,104 +1,270 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#16213a">
 <title>Chat con il maresciallo</title>
 <style>
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;font:16px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;background:#e9e4d6;color:#22201b}
-#accesso{max-width:460px;margin:0 auto;padding:40px 22px;font-family:Georgia,serif}
-small.s{font:12px sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a77a2f}
-h1{color:#23314f;font-size:28px;margin:4px 0 18px}
-input,textarea,button,select{font:inherit}
-#accesso input{width:100%;padding:13px;border:1px solid #b9b09a;border-radius:8px;font-size:20px;letter-spacing:.08em;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
-.btn{display:block;width:100%;margin-top:12px;background:#23314f;color:#fff;border:0;border-radius:8px;padding:13px;font-weight:600;cursor:pointer}
-.err{color:#9b2d20;margin-top:10px;min-height:1.4em}
-#chat{display:none;height:100%;flex-direction:column;max-width:640px;margin:0 auto;background:#efe9da}
-header{background:#23314f;color:#fff;padding:10px 14px;display:flex;gap:11px;align-items:center}
-header .av{width:40px;height:40px;border-radius:50%;background:#c9a24a;color:#23314f;display:block;object-fit:cover;flex:0 0 40px;border:1.5px solid #c9a24a}
-header b{display:block;font-size:15.5px}header span{font-size:12px;opacity:.75}
-#lista{flex:1;overflow-y:auto;padding:12px 10px 6px}
-.m{max-width:84%;margin:5px 0;padding:8px 11px 6px;border-radius:10px;box-shadow:0 1px 1px #0002;white-space:pre-wrap;word-wrap:break-word}
-.m.maresciallo{background:#fff;border-top-left-radius:2px}
-.m.squadra{background:#d9e4f5;margin-left:auto;border-top-right-radius:2px}
-.m.sistema{background:#f6edd0;color:#5c4512;margin:10px auto;text-align:center;font-weight:600;max-width:92%;border:1px solid #e2cf95}
-.m .o{display:block;text-align:right;font-size:11px;color:#8a8475;margin-top:2px}
-.m.risp{border-left:3px solid #c9a24a}
-.m audio{width:100%;margin:6px 0 2px}
-#domanda{background:#fbf5e4;border-top:1px solid #e0d3ad;padding:8px 12px;font-size:14px;display:none}
-#domanda b{color:#23314f}
-#piede{padding:8px;display:flex;flex-direction:column;gap:7px;background:#e3dccb;padding-bottom:max(8px,env(safe-area-inset-bottom))}
-#modi{display:flex;gap:6px}
-#modi button{flex:1;border:1px solid #b9b09a;background:#fff;border-radius:16px;padding:6px;font-size:13.5px;cursor:pointer}
-#modi button.on{background:#23314f;color:#fff;border-color:#23314f}
-#riga{display:flex;gap:7px}
-#testo{flex:1;resize:none;border:0;border-radius:20px;padding:10px 14px;min-height:42px;max-height:120px}
-#invia{border:0;border-radius:50%;width:44px;height:44px;background:#23314f;color:#fff;font-size:18px;cursor:pointer}
-#regia{display:none;background:#2b2b2b;color:#eee;padding:8px;font-size:13px;gap:6px;flex-wrap:wrap;align-items:center}
-#regia button,#regia select,#regia input{font-size:13px;padding:4px 6px}
-.scrive{color:#8a8475;font-style:italic;font-size:13px;padding:2px 6px}
-#letto{display:none;border:1px solid #2f6b3a;background:#eef6ec;color:#2f6b3a;border-radius:16px;padding:7px;font-size:14px;font-weight:600;cursor:pointer}
-#occupato{display:none;position:fixed;inset:0;background:#e9e4d6;z-index:9;padding:60px 24px;text-align:center;font-family:Georgia,serif}
-#occupato p{max-width:420px;margin:0 auto 18px;font-size:18px;color:#23314f}
-#scelte{display:none;background:#fbf5e4;border-top:1px solid #e0d3ad;padding:8px 10px;max-height:46vh;overflow-y:auto}
-#scelte .t{font-size:14px;color:#23314f;font-weight:600;margin:0 0 6px}
-#scelte button{display:block;width:100%;text-align:left;margin:5px 0;border:1px solid #c9b98f;background:#fff;border-radius:10px;padding:9px 11px;font-size:15px;cursor:pointer}
-#scelte button:disabled{opacity:.5;cursor:default}
-#scelte .att{font-size:13px;color:#8a6a2f;margin-top:4px}
+:root{
+  --notte:#16213a;--notte2:#22325a;--oro:#c9a24a;--oro2:#e6cf8f;--carta:#f3eee2;--carta2:#e9e1cf;
+  --inchiostro:#1f1d1a;--grigio:#6b6456;--oroscuro:#7d6127;--rosso:#9b2d20;--verde:#2f6b3a;
+  --ombra:0 1px 2px rgba(22,33,58,.08),0 4px 14px rgba(22,33,58,.07);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font:16px/1.45 var(--sans);color:var(--inchiostro);background:var(--notte)}
+input,textarea,button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.nascosto{display:none!important}
+
+/* ---------- accesso ---------- */
+#accesso{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 18px;
+  background:radial-gradient(120% 80% at 50% 0%,#2a3d68 0%,var(--notte) 60%)}
+.scheda{width:100%;max-width:420px;background:var(--carta);border-radius:18px;padding:30px 24px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35);
+  position:relative;text-align:center}
+.stemma{width:64px;height:64px;margin:-62px auto 12px;border-radius:50%;background:var(--notte);border:3px solid var(--oro);
+  display:flex;align-items:center;justify-content:center;color:var(--oro);font:700 22px var(--serif);letter-spacing:.04em;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.etichetta{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--oroscuro)}
+.scheda h1{font:700 27px/1.15 var(--serif);color:var(--notte);margin:6px 0 10px}
+.scheda p{margin:0 0 18px;color:#4d473d;font-size:15px}
+#codice{width:100%;padding:14px;border:1.5px solid #cfc4ab;border-radius:12px;background:#fffdf8;text-align:center;
+  font:600 21px ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;outline:none;transition:border-color .2s}
+#codice:focus{border-color:var(--oro)}
+.btn{display:block;width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;font-weight:650;font-size:16px;
+  background:linear-gradient(180deg,var(--notte2),var(--notte));color:#fff;box-shadow:0 4px 12px rgba(22,33,58,.25);transition:transform .08s}
+.btn:active{transform:scale(.985)}
+.btn.chiaro{background:#fff;color:var(--notte);border:1.5px solid #d6cbb1;box-shadow:none}
+.err{color:var(--rosso);margin-top:12px;min-height:1.3em;font-size:14px}
+
+/* ---------- chat ---------- */
+#chat{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);display:flex;flex-direction:column;max-width:680px;margin:0 auto;background:var(--carta);position:relative}
+header{flex:0 0 auto;display:flex;gap:12px;align-items:center;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));
+  background:linear-gradient(180deg,var(--notte2),var(--notte));color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:2}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 44px;border:2px solid var(--oro);background:var(--oro)}
+.chi{flex:1;min-width:0}
+.chi b{display:block;font:700 15.5px/1.15 var(--serif);letter-spacing:.01em}
+.chi span{display:flex;align-items:center;gap:6px;font-size:12px;color:#c8cfe0}
+.punto{width:7px;height:7px;border-radius:50%;background:#5fc37a;box-shadow:0 0 0 3px rgba(95,195,122,.18)}
+.fasc{flex:0 0 auto;font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--oro2);border:1px solid rgba(230,207,143,.45);
+  border-radius:999px;padding:4px 9px}
+
+#quesito{flex:0 0 auto;margin:10px 10px 0;background:#fffaf0;border:1px solid #e6d6a8;border-left:4px solid var(--oro);border-radius:12px;
+  padding:10px 12px;box-shadow:var(--ombra);display:flex;gap:10px;align-items:center}
+#quesito .qt{flex:1;min-width:0}
+#quesito small{display:block;font:700 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oroscuro);margin-bottom:2px}
+#quesito p{margin:0;font:15px/1.4 var(--serif);color:var(--notte)}
+#apriRisposta{flex:0 0 auto;border:0;border-radius:10px;padding:9px 12px;background:var(--notte);color:#fff;font-weight:650;font-size:14px;line-height:1.15}
+
+#lista{flex:1;overflow-y:auto;padding:12px 12px 8px;scroll-behavior:smooth;
+  background-image:radial-gradient(rgba(22,33,58,.035) 1px,transparent 1.2px);background-size:16px 16px}
+.m{max-width:86%;margin:6px 0;padding:9px 12px 6px;border-radius:16px;box-shadow:var(--ombra);white-space:pre-wrap;word-wrap:break-word;
+  font-size:15.5px;animation:entra .22s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.m.maresciallo{background:#fff;border-bottom-left-radius:5px}
+.m.squadra{background:#dfe7f5;margin-left:auto;border-bottom-right-radius:5px}
+.m.risp{background:#fbf1d6;border:1px solid #ecd9a0}
+.m.risp::before{content:"Risposta al quesito";display:block;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--oroscuro);margin-bottom:3px}
+.m.effimero{background:#fff7e8;border:1px dashed #d9bf7c;color:#6b5527;font-style:italic}
+.m .o{display:block;text-align:right;font-size:11px;color:var(--grigio);margin-top:3px}
+.m audio{width:100%;min-width:220px;margin:4px 0 4px;height:38px}
+.scrive{display:inline-flex;gap:4px;align-items:center;margin:6px 0;padding:10px 14px;background:#fff;border-radius:16px;border-bottom-left-radius:5px;box-shadow:var(--ombra)}
+.scrive i{width:7px;height:7px;border-radius:50%;background:#b3aa98;animation:salta 1s infinite}
+.scrive i:nth-child(2){animation-delay:.15s}.scrive i:nth-child(3){animation-delay:.3s}
+@keyframes salta{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
+#piede{flex:0 0 auto;padding:8px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(233,225,207,.6),var(--carta2));
+  border-top:1px solid #ddd2ba;display:flex;flex-direction:column;gap:8px}
+#letto{border:1.5px solid var(--verde);background:#eef6ec;color:var(--verde);border-radius:999px;padding:10px;font-weight:650;font-size:15px}
+#riga{display:flex;gap:8px;align-items:flex-end}
+#testo{flex:1;resize:none;border:1.5px solid #d6cbb1;border-radius:22px;padding:11px 16px;min-height:46px;max-height:130px;background:#fff;outline:none;font-size:16px;line-height:1.35}
+#testo:focus{border-color:var(--oro)}
+#invia{flex:0 0 46px;width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(180deg,var(--notte2),var(--notte));color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(22,33,58,.3)}
+#invia svg{width:20px;height:20px;margin-left:2px}
+
+/* domande finali: le opzioni della domanda in corso */
+#scelte{background:#fffaf0;border:1px solid #e6d6a8;border-radius:14px;padding:10px;max-height:48vh;overflow-y:auto;box-shadow:var(--ombra)}
+#scelte .t{margin:0 2px 8px;font:15px/1.4 var(--serif);color:var(--notte)}
+#scelte .t small{display:block;font:700 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oroscuro);margin-bottom:2px}
+#scelte button{display:block;width:100%;text-align:left;margin:6px 0;border:1.5px solid #e2d5b3;background:#fff;border-radius:12px;padding:11px 13px;
+  font-size:15px;line-height:1.35;transition:border-color .15s,background .15s}
+#scelte button:active{background:#f6efdc;border-color:var(--oro)}
+#scelte button:disabled{opacity:.45}
+#scelte .att{font-size:13px;color:#8a6a2f;margin:4px 2px 0}
+
+/* ---------- foglio (popup dal basso) ---------- */
+.velo{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);background:rgba(14,20,36,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);z-index:20;display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+.velo.aperto{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s}
+.foglio{width:100%;max-width:560px;background:var(--carta);border-radius:20px 20px 0 0;padding:10px 18px 18px;padding-bottom:max(18px,env(safe-area-inset-bottom));
+  box-shadow:0 -10px 40px rgba(0,0,0,.3);transform:translateY(30px);transition:transform .22s ease-out;max-height:calc(var(--vvh,100vh) - 12px);overflow-y:auto}
+.velo.aperto .foglio{transform:none}
+.maniglia{width:42px;height:5px;border-radius:3px;background:#d2c7ad;margin:2px auto 12px}
+.foglio small{display:block;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--oroscuro)}
+.foglio h2{font:700 21px/1.25 var(--serif);color:var(--notte);margin:4px 0 12px}
+.foglio .q{margin:0 0 12px;padding:10px 12px;background:#fffaf0;border-left:4px solid var(--oro);border-radius:8px;font:15.5px/1.45 var(--serif);color:var(--notte)}
+.foglio textarea{width:100%;min-height:96px;resize:vertical;border:1.5px solid #d6cbb1;border-radius:14px;padding:12px 14px;background:#fff;outline:none;font-size:16px;line-height:1.4}
+.foglio textarea:focus{border-color:var(--oro)}
+.foglio .nota{font-size:13px;color:var(--grigio);margin:8px 2px 0;display:flex;justify-content:space-between;gap:8px}
+.bottoni{display:flex;gap:10px;margin-top:14px}
+.bottoni .btn{margin-top:0}
+
+#avviso{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(10px);background:var(--notte);color:#fff;padding:10px 16px;border-radius:12px;
+  font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .2s;z-index:30;max-width:88%;text-align:center}
+#avviso.su{opacity:1;transform:translateX(-50%)}
+
+#occupato{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(120% 80% at 50% 0%,#2a3d68 0%,var(--notte) 60%)}
+#occupato .scheda p{font:17px/1.45 var(--serif);color:var(--notte)}
+
+#regia{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#24262b;color:#eee;padding:8px 10px;font-size:13px}
+#regia button,#regia select,#regia input{font-size:16px;padding:5px 8px;border-radius:7px;border:1px solid #555;background:#33363d;color:#eee}
 </style></head><body>
 
 <div id="accesso">
- <small class="s">Carabinieri · Stazione di valle</small>
- <h1>Chat con il maresciallo</h1>
- <p>Per entrare scrivete il <b>codice del fascicolo</b>: lo trovate sulla lettera, sotto il codice QR.</p>
- <input id="codice" autocomplete="off" autocapitalize="characters" placeholder="Codice del fascicolo">
- <button class="btn" id="entra">Entra</button>
- <div class="err" id="err"></div>
-</div>
-
-<div id="occupato"><p id="occtesto"></p><button class="btn" id="riprova" style="max-width:320px;margin:0 auto">Riprova</button></div>
-<div id="chat">
- <header><img class="av" src="acr.jpg" alt="Maresciallo Alberto Cotta Ramusino"><div><b>Mar. Alberto Cotta Ramusino</b><span>Stazione di valle · fascicolo <span id="fasc"></span></span></div></header>
- <div id="regia"></div>
- <div id="lista"></div>
- <div id="domanda"><b>Il quesito del maresciallo:</b> <span id="dtesto"></span></div>
- <div id="piede">
-  <div id="scelte"></div>
-  <button id="letto">Abbiamo letto tutto</button>
-  <div id="modi"><button id="m-dom" class="on">Scrivi al maresciallo</button><button id="m-risp">Rispondi al quesito</button></div>
-  <div id="riga"><textarea id="testo" rows="1" placeholder="Scrivete un messaggio"></textarea><button id="invia" aria-label="Invia">➤</button></div>
+ <div class="scheda">
+  <div class="stemma">CC</div>
+  <div class="etichetta">Carabinieri · Stazione di valle</div>
+  <h1>Chat con il maresciallo</h1>
+  <p>Per entrare scrivete il <b>codice del fascicolo</b>: lo trovate sulla lettera, sotto il codice QR.</p>
+  <input id="codice" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Codice del fascicolo">
+  <button class="btn" id="entra">Entra</button>
+  <div class="err" id="err"></div>
  </div>
 </div>
 
+<div id="occupato" class="nascosto"><div class="scheda"><div class="stemma">CC</div><p id="occtesto"></p><button class="btn" id="riprova">Riprova</button></div></div>
+
+<div id="chat" class="nascosto">
+ <header>
+  <img class="av" src="acr.jpg" alt="Maresciallo Alberto Cotta Ramusino">
+  <div class="chi"><b>Mar. Alberto Cotta Ramusino</b><span><i class="punto"></i>Stazione di valle</span></div>
+  <div class="fasc" id="fasc"></div>
+ </header>
+ <div id="regia" class="nascosto"></div>
+ <div id="quesito" class="nascosto">
+  <div class="qt"><small>Il quesito del maresciallo</small><p id="dtesto"></p></div>
+  <button id="apriRisposta">Rispondi al quesito</button>
+ </div>
+ <div id="lista" aria-live="polite"></div>
+ <div id="piede">
+  <div id="scelte" class="nascosto"></div>
+  <button id="letto" class="nascosto">Abbiamo letto tutto</button>
+  <div id="riga">
+   <textarea id="testo" rows="1" maxlength="1200" placeholder="Scrivete al maresciallo"></textarea>
+   <button id="invia" aria-label="Invia"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z"/></svg></button>
+  </div>
+ </div>
+</div>
+
+<!-- risposta al quesito -->
+<div class="velo" id="veloRisposta">
+ <div class="foglio" role="dialog" aria-modal="true" aria-labelledby="titRisposta">
+  <div class="maniglia"></div>
+  <small>Rispondi al quesito</small>
+  <h2 id="titRisposta">La vostra risposta</h2>
+  <div class="q" id="rq"></div>
+  <div class="bottoni" style="margin:0 0 10px"><button class="btn chiaro" id="rannulla">Annulla</button><button class="btn" id="rinvia">Invia la risposta</button></div>
+  <textarea id="rtesto" maxlength="1200" placeholder="Scrivete qui la risposta, con le ragioni che la reggono"></textarea>
+  <div class="nota"><span>Il maresciallo la valuta come risposta al quesito.</span><span id="rconta"></span></div>
+ </div>
+</div>
+
+<!-- conferma -->
+<div class="velo" id="veloConferma">
+ <div class="foglio" role="dialog" aria-modal="true" aria-labelledby="ctitolo">
+  <div class="maniglia"></div>
+  <h2 id="ctitolo"></h2>
+  <div class="q" id="ctesto"></div>
+  <div class="bottoni"><button class="btn chiaro" id="cno">Annulla</button><button class="btn" id="csi">Conferma</button></div>
+ </div>
+</div>
+
+<div id="avviso" role="status" aria-live="polite"></div>
+
 <script>
-// Indirizzo del servizio del maresciallo (Cloudflare Worker). Si aggiorna dopo la pubblicazione.
+// Indirizzo del servizio del maresciallo (Cloudflare Worker).
 var API = 'https://maresciallo.rifugio-pupetti.workers.dev';
 if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') API = location.origin;
 
 var $ = function (id) { return document.getElementById(id); };
-var codice = localStorage.getItem('rp-codice') || '', modo = 'domanda', visti = 0, ultimoId = 0, stato = null, attesa = false;
+var mostra = function (el, si) { el.classList.toggle('nascosto', !si); };
+var salvato = localStorage.getItem('rp-codice') || '', codice = '', visti = 0, ultimoId = 0, stato = null, attesa = false;
+var dentro = false, gen = 0, scarto = 0;   // dentro: la chat è aperta; gen: scritture fatte (scarta gli aggiornamenti vecchi); scarto: orologio del server
+// altezza visibile reale (su iPhone la tastiera non ridimensiona la pagina): i fogli e la chat restano sopra la tastiera
+function vista() {
+  var v = window.visualViewport, r = document.documentElement.style, l = $('lista');
+  var giu = l && l.scrollHeight - l.scrollTop - l.clientHeight < 80;
+  r.setProperty('--vvh', (v ? v.height : window.innerHeight) + 'px'); r.setProperty('--vvt', (v ? v.offsetTop : 0) + 'px');
+  if (giu) inFondo();
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', vista); visualViewport.addEventListener('scroll', vista); }
+window.addEventListener('resize', vista);
 // un solo telefono alla volta in contatto con il maresciallo (Simone 22/12): ogni telefono ha il suo identificativo
 var dispositivo = localStorage.getItem('rp-dispositivo');
 if (!dispositivo) { dispositivo = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('rp-dispositivo', dispositivo); }
+var LINEA = 'La linea va e viene con questa bufera. Riprovate tra poco.';
 
-function chiama(percorso, corpo) {
+function chiama(percorso, corpo, cod) {
+  // tempo massimo: 25 s per i messaggi (il maresciallo può pensarci), 10 s per il resto
+  var ctl = window.AbortController ? new AbortController() : null, t = ctl && setTimeout(function () { ctl.abort(); }, percorso === '/api/scrivi' ? 25000 : 10000);
   return fetch(API + percorso, {
-    method: corpo ? 'POST' : 'GET',
-    headers: Object.assign({ 'x-codice': codice, 'x-dispositivo': dispositivo }, corpo ? { 'content-type': 'application/json' } : {}),
+    method: corpo ? 'POST' : 'GET', signal: ctl ? ctl.signal : undefined,
+    headers: Object.assign({ 'x-codice': cod || codice, 'x-dispositivo': dispositivo }, corpo ? { 'content-type': 'application/json' } : {}),
     body: corpo ? JSON.stringify(corpo) : undefined
-  }).then(function (r) { return r.json().then(function (j) { if (!r.ok) { if (j && j.occupato) occupato(j.errore); throw j; } $('occupato').style.display = 'none'; return j; }); });
+  }).then(function (r) { return r.json().then(function (j) {
+    clearTimeout(t);
+    if (!r.ok) { j = j || {}; j.stato = r.status; if (j.occupato) occupato(j.errore); throw j; }
+    mostra($('occupato'), false); if (j.ora) scarto = j.ora - Date.now(); return j;
+  }); }, function (e) { clearTimeout(t); throw { rete: true }; });
 }
+var errore = function (e) { if (!(e && e.occupato)) avviso(LINEA, 4000); };
 // dopo «occupato» la pagina smette di chiedere lo stato: riprende la linea solo con «Riprova» (o «Entra»)
 var bloccato = false;
-function occupato(t) { bloccato = true; $('occtesto').textContent = t; $('occupato').style.display = 'block'; }
-function esci() { if (codice && navigator.sendBeacon) navigator.sendBeacon(API + '/api/esci', new Blob([JSON.stringify({ dispositivo: dispositivo, codice: codice })], { type: 'text/plain' }));
+function occupato(t) { bloccato = true; $('occtesto').textContent = t; mostra($('occupato'), true); }
+function esci() { if (codice && navigator.sendBeacon) navigator.sendBeacon(API + '/api/esci', new Blob([JSON.stringify({ dispositivo: dispositivo, codice: codice })], { type: 'text/plain' })); }
+
+function avviso(t, ms) {
+  var a = $('avviso'); a.textContent = t; a.classList.add('su');
+  clearTimeout(avviso.t); avviso.t = setTimeout(function () { a.classList.remove('su'); }, ms || 2800);
 }
+// foglio di conferma al posto di confirm(): ok() se si preme «Conferma»
+function conferma(titolo, testo, ok, etichetta) {
+  $('ctitolo').textContent = titolo; $('ctesto').textContent = testo; $('csi').textContent = etichetta || 'Conferma';
+  apri('veloConferma', $('csi'));
+  $('csi').onclick = function () { chiudi('veloConferma'); ok(); };
+  $('cno').onclick = function () { chiudi('veloConferma'); };
+}
+// fogli: il tasto Indietro di Android chiude il foglio, non la chat; il focus va dentro il foglio e poi torna dov'era
+var daDove = null;
+function apri(id, focus) {
+  if ($(id).classList.contains('aperto')) return;
+  daDove = document.activeElement; $(id).classList.add('aperto');
+  try { history.pushState({ foglio: id }, ''); } catch (e) {}
+  if (focus) focus.focus();
+}
+function chiudi(id, daIndietro) {
+  if (!$(id).classList.contains('aperto')) return;
+  $(id).classList.remove('aperto');
+  if (!daIndietro && history.state && history.state.foglio === id) history.back();
+  if (daDove && daDove.focus) try { daDove.focus(); } catch (e) {}
+}
+window.addEventListener('popstate', function (e) { ['veloRisposta', 'veloConferma'].forEach(function (id) { if (!e.state || e.state.foglio !== id) chiudi(id, true); }); });
+['veloRisposta', 'veloConferma'].forEach(function (id) {
+  $(id).addEventListener('click', function (e) { if (e.target.id === id) chiudi(id); });
+});
+
 function ora(t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 function bolla(m) {
   var d = document.createElement('div');
-  d.className = 'm ' + m.da + (m.risposta ? ' risp' : '');
+  d.className = 'm ' + m.da + (m.risposta ? ' risp' : '') + (m.effimero ? ' effimero' : '');
   if (m.audio) { var a = document.createElement('audio'); a.controls = true; a.preload = 'metadata'; a.src = m.audio; d.appendChild(a); }
   d.appendChild(document.createTextNode(m.testo));
-  if (m.da !== 'sistema') { var o = document.createElement('span'); o.className = 'o'; o.textContent = ora(m.ora || Date.now()); d.appendChild(o); }
+  if (m.da !== 'sistema' && !m.effimero) { var o = document.createElement('span'); o.className = 'o'; o.textContent = ora(m.ora || Date.now()); d.appendChild(o); }
   return d;
 }
+function scrive() { var s = document.createElement('div'); s.className = 'scrive'; s.innerHTML = '<i></i><i></i><i></i>'; return s; }
+function inFondo() { var l = $('lista'); l.scrollTop = l.scrollHeight; }
+
 function disegna(s) {
   stato = s;
   var l = $('lista'), giu = l.scrollHeight - l.scrollTop - l.clientHeight < 80;
@@ -106,29 +272,28 @@ function disegna(s) {
   var max = s.storico.length ? s.storico[s.storico.length - 1].id : 0, prima = ultimoId;
   if (max < ultimoId) { l.innerHTML = ''; ultimoId = 0; }
   s.storico.forEach(function (m) { if (m.id > ultimoId) l.appendChild(bolla(m)); });
-  if (max !== prima && (giu || visti === 0)) l.scrollTop = l.scrollHeight;
-  ultimoId = max; visti = s.storico.length;
-  $('domanda').style.display = s.domanda ? 'block' : 'none';
-  $('dtesto').textContent = s.domanda || '';
-  $('m-risp').style.display = s.domanda ? '' : 'none';
-  $('letto').style.display = s.letto ? 'block' : 'none';
+  mostra($('quesito'), !!s.domanda);
+  if ($('dtesto').textContent && s.domanda && $('dtesto').textContent !== s.domanda && $('veloRisposta').classList.contains('aperto')) avviso('Il quesito è cambiato.');
+  $('dtesto').textContent = s.domanda || ''; $('rq').textContent = s.domanda || '';
+  if (!s.domanda) chiudi('veloRisposta');
+  mostra($('letto'), !!s.letto);
   scelte(s.quiz);
-  if (!s.domanda && modo === 'risposta') scegli('domanda');
   if (s.regia) regia(s);
+  // in fondo solo alla fine, quando pannelli e pulsanti hanno preso il loro posto
+  if (max !== prima && (giu || visti === 0)) inFondo();
+  ultimoId = max; visti = s.storico.length;
 }
-function scegli(m) {
-  modo = m; $('m-dom').classList.toggle('on', m === 'domanda'); $('m-risp').classList.toggle('on', m === 'risposta');
-  $('testo').placeholder = m === 'risposta' ? 'Scrivete la vostra risposta al quesito' : 'Scrivete un messaggio';
-}
+
 // Domande finali: le opzioni della domanda in corso, una alla volta (Simone 22/12)
 var sceltaId = '', timerScelte = null;
 function scelte(q) {
   var p = $('scelte');
-  if (!q) { p.style.display = 'none'; p.innerHTML = ''; sceltaId = ''; return; }
+  if (!q) { clearInterval(timerScelte); mostra(p, false); p.innerHTML = ''; sceltaId = ''; return; }
   var chiave = q.id + ':' + q.bloccoFino;
   if (sceltaId !== chiave) {
     sceltaId = chiave; p.innerHTML = '';
-    var t = document.createElement('p'); t.className = 't'; t.textContent = 'Domanda ' + q.k + ' di ' + q.tot + '. ' + q.testo; p.appendChild(t);
+    var t = document.createElement('p'); t.className = 't';
+    var k = document.createElement('small'); k.textContent = 'Domanda ' + q.k + ' di ' + q.tot; t.appendChild(k); t.appendChild(document.createTextNode(q.testo)); p.appendChild(t);
     q.opzioni.forEach(function (o) {
       var b = document.createElement('button'); b.textContent = o[1];
       b.onclick = function () { rispondi(q, o); }; p.appendChild(b);
@@ -136,81 +301,121 @@ function scelte(q) {
     var a = document.createElement('div'); a.className = 'att'; p.appendChild(a);
     p.scrollTop = 0;
   }
-  p.style.display = 'block';
+  mostra(p, true);
   clearInterval(timerScelte);
   var conta = function () {
-    var rest = Math.ceil((q.bloccoFino - Date.now()) / 1000), att = p.querySelector('.att');
+    var rest = Math.ceil((q.bloccoFino - Date.now() - scarto) / 1000), att = p.querySelector('.att');
+    if (!att) { clearInterval(timerScelte); return; }
     [].forEach.call(p.querySelectorAll('button'), function (b) { b.disabled = rest > 0; });
-    att.textContent = rest > 0 ? 'Potete rispondere di nuovo tra ' + rest + ' secondi.' : '';
+    var mi = Math.floor(rest / 60), se = rest % 60;
+    var quanto = (mi ? (mi === 1 ? 'un minuto' : mi + ' minuti') + (se ? ' e ' : '') : '') + (se ? (se === 1 ? 'un secondo' : se + ' secondi') : '');
+    att.textContent = rest > 0 ? 'Potete rispondere di nuovo tra ' + quanto + '.' : '';
     if (rest <= 0) clearInterval(timerScelte);
   };
   conta(); timerScelte = setInterval(conta, 1000);
 }
 function rispondi(q, o) {
-  if (attesa || !confirm('Rispondere al maresciallo: «' + o[1] + '»?')) return;
-  attesa = true;
-  chiama('/api/scrivi', { tipo: 'scelta', domanda: q.id, scelta: o[0] }).then(function (s) {
-    var eff = s.nuovi && s.nuovi.length === 1 && s.nuovi[0].effimero;
-    if (eff) { var e = bolla(s.nuovi[0]); $('lista').appendChild(e); setTimeout(function () { e.remove(); }, 3000); }
-    disegna(s);
-  }).catch(function () {}).then(function () { attesa = false; });
+  if (attesa) return;
+  conferma('Rispondete così?', o[1], function () {
+    attesa = true; gen++;
+    chiama('/api/scrivi', { tipo: 'scelta', domanda: q.id, scelta: o[0] }).then(function (s) {
+      var eff = s.nuovi && s.nuovi.length === 1 && s.nuovi[0].effimero;
+      if (eff) avviso(s.nuovi[0].testo);
+      disegna(s);
+    }).catch(errore).then(function () { attesa = false; });
+  }, 'Rispondi');
 }
-function aggiorna() { if (codice && !attesa && !bloccato) chiama('/api/stato').then(disegna).catch(function () {}); }
+
+function aggiorna() {
+  if (!dentro || attesa || bloccato) return;
+  var g = gen;
+  chiama('/api/stato').then(function (s) { if (g === gen && !attesa) disegna(s); }).catch(function () {});
+}
+var riprovaTra = null;
 function entra() {
-  var c = $('codice').value.trim() || codice;
+  var c = $('codice').value.trim() || salvato;
   if (!c) return;
-  codice = c; $('err').textContent = ''; bloccato = false;
-  chiama('/api/stato').then(function (s) {
-    localStorage.setItem('rp-codice', codice);
-    $('accesso').style.display = 'none'; $('chat').style.display = 'flex'; $('fasc').textContent = s.regia ? 'regia' : 'RP-2912';
-    disegna(s);
-  }).catch(function (e) { if (e && e.occupato) return; $('err').textContent = (e && e.errore) || 'La linea va e viene con questa bufera. Riprovate tra poco.'; localStorage.removeItem('rp-codice'); });
+  $('err').textContent = ''; bloccato = false; clearTimeout(riprovaTra);
+  chiama('/api/stato', null, c).then(function (s) {
+    codice = salvato = c; localStorage.setItem('rp-codice', c); dentro = true;
+    mostra($('accesso'), false); mostra($('chat'), true); $('fasc').textContent = s.regia ? 'REGIA' : 'RP-2912';
+    vista(); disegna(s);
+  }).catch(function (e) {
+    if (e && e.occupato) return;
+    if (e && e.stato === 401) { $('err').textContent = e.errore; if (c === salvato) { localStorage.removeItem('rp-codice'); salvato = ''; } return; }
+    // rete assente: si riprova da soli tra poco, senza perdere il codice
+    $('err').textContent = LINEA; riprovaTra = setTimeout(entra, 5000);
+  });
 }
-function invia() {
-  var t = $('testo').value.trim();
-  if (!t || attesa) return;
-  attesa = true; $('testo').value = '';
-  var tmp = bolla({ da: 'squadra', testo: t, risposta: modo === 'risposta' }); $('lista').appendChild(tmp);
-  var sc = document.createElement('div'); sc.className = 'scrive'; sc.textContent = 'Il maresciallo sta scrivendo…'; $('lista').appendChild(sc);
-  $('lista').scrollTop = $('lista').scrollHeight;
-  chiama('/api/scrivi', { testo: t, tipo: modo }).then(function (s) {
+// invio di un messaggio (tipo 'domanda') o di una risposta al quesito (tipo 'risposta', dal foglio)
+function manda(t, tipo, dopo) {
+  if (!t || attesa) { if (dopo) dopo(false, t); return; }
+  attesa = true; gen++;
+  var tmp = bolla({ da: 'squadra', testo: t, risposta: tipo === 'risposta' }); $('lista').appendChild(tmp);
+  var sc = scrive(); $('lista').appendChild(sc); inFondo();
+  chiama('/api/scrivi', { testo: t, tipo: tipo }).then(function (s) {
     tmp.remove(); sc.remove();
     var eff = s.nuovi && s.nuovi.length === 1 && s.nuovi[0].effimero;
-    if (eff) { $('testo').value = t; var e = bolla(s.nuovi[0]); $('lista').appendChild(e); setTimeout(function () { e.remove(); }, 2500); }
-    disegna(s);
-    if (!eff && modo === 'risposta') scegli('domanda');
-  }).catch(function () {
-    sc.remove(); tmp.remove(); $('testo').value = t;
-    var e = bolla({ da: 'maresciallo', testo: 'La linea va e viene con questa bufera. Riprovate tra poco.' }); $('lista').appendChild(e);
-    setTimeout(function () { e.remove(); }, 4000);
+    if (eff) avviso(s.nuovi[0].testo);
+    disegna(s); if (dopo) dopo(!eff, t);
+  }).catch(function (e) {
+    sc.remove(); tmp.remove(); errore(e); if (dopo) dopo(false, t);
   }).then(function () { attesa = false; });
 }
+function invia() {
+  var t = $('testo').value.trim(); if (!t || attesa) return;
+  $('testo').value = ''; cresci();
+  manda(t, 'domanda', function (ok) { if (!ok) { var x = $('testo'); x.value = t + (x.value ? '\n' + x.value : ''); cresci(); } });
+}
+function cresci() { var x = $('testo'); x.style.height = 'auto'; x.style.height = Math.min(x.scrollHeight + 3, 130) + 'px'; }
+
+// foglio della risposta al quesito
+$('apriRisposta').onclick = function () {
+  if (!stato || !stato.domanda) return;
+  $('rq').textContent = stato.domanda; apri('veloRisposta', $('rtesto'));   // focus subito, nel tocco: su iPhone apre la tastiera
+  conta();
+};
+function conta() { var n = $('rtesto').value.length; $('rconta').textContent = n > 1000 ? n + '/1200' : ''; }
+$('rtesto').oninput = conta;
+$('rannulla').onclick = function () { chiudi('veloRisposta'); };
+$('rinvia').onclick = function () {
+  var t = $('rtesto').value.trim();
+  if (!t) { $('rtesto').focus(); return; }
+  if (attesa) { avviso('Il maresciallo sta ancora rispondendo: aspettate un attimo.'); return; }
+  chiudi('veloRisposta');
+  manda(t, 'risposta', function (ok) { if (ok) $('rtesto').value = ''; else setTimeout(function () { apri('veloRisposta'); }, 350); });
+};
+
 function regia(s) {
   var r = $('regia');
   if (r.dataset.pronto) { r.querySelector('#rfase').textContent = 'fase ' + s.fase; return; }
-  r.dataset.pronto = 1; r.style.display = 'flex';
+  r.dataset.pronto = 1; mostra(r, true);
   r.innerHTML = '<b>Regia</b> <span id="rfase">fase ' + s.fase + '</span>' +
     '<select id="rsel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">6 dopo G4</option><option value="8">chiuso</option></select><button id="rvai">Porta a fase</button>' +
     '<input id="rmsg" placeholder="Messaggio del maresciallo" style="flex:1;min-width:140px"><button id="rinv">Invia</button><button id="rlib">Libera la linea</button><button id="razz">Azzera</button>';
-  $('rvai').onclick = function () { if (confirm('Portare la partita alla fase scelta?')) chiama('/api/regia', { azione: 'fase', valore: $('rsel').value }).then(disegna); };
-  $('rinv').onclick = function () { var t = $('rmsg').value.trim(); if (t) chiama('/api/regia', { azione: 'messaggio', testo: t }).then(function (x) { $('rmsg').value = ''; disegna(x); }); };
-  $('rlib').onclick = function () { chiama('/api/regia', { azione: 'libera' }).then(disegna); };
-  $('razz').onclick = function () { if (confirm('Cancellare tutta la partita e ripartire dalla lettera?')) chiama('/api/regia', { azione: 'azzera' }).then(function (x) { visti = 0; ultimoId = 0; $('lista').innerHTML = ''; disegna(x); }); };
+  var fatto = function (msg) { return function (x) { gen++; disegna(x); avviso(msg); }; };
+  $('rvai').onclick = function () { conferma('Regia', 'Portare la partita alla fase scelta?', function () { chiama('/api/regia', { azione: 'fase', valore: $('rsel').value }).then(fatto('Fase cambiata.')).catch(errore); }); };
+  $('rinv').onclick = function () { var t = $('rmsg').value.trim(); if (t) chiama('/api/regia', { azione: 'messaggio', testo: t }).then(function (x) { $('rmsg').value = ''; fatto('Messaggio inviato.')(x); }).catch(errore); };
+  $('rlib').onclick = function () { chiama('/api/regia', { azione: 'libera' }).then(fatto('Linea liberata.')).catch(errore); };
+  $('razz').onclick = function () { conferma('Regia', 'Cancellare tutta la partita e ripartire dalla lettera?', function () { chiama('/api/regia', { azione: 'azzera' }).then(function (x) { visti = 0; ultimoId = 0; $('lista').innerHTML = ''; fatto('Partita azzerata.')(x); }).catch(errore); }, 'Azzera'); };
 }
+
 $('entra').onclick = entra;
 $('codice').onkeydown = function (e) { if (e.key === 'Enter') entra(); };
 $('invia').onclick = invia;
-$('testo').onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); invia(); } };
-$('m-dom').onclick = function () { scegli('domanda'); };
-$('m-risp').onclick = function () { scegli('risposta'); };
+$('testo').oninput = cresci;
+$('testo').onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); invia(); } };
 $('letto').onclick = function () {
-  if (attesa || !confirm(stato && stato.fase === 7 ? 'Confermate al maresciallo di aver letto tutti gli atti? Vi farà le sue ultime domande.' : 'Confermate al maresciallo di aver letto tutti gli atti della busta? Arriveranno gli atti successivi.')) return;
-  attesa = true; chiama('/api/letto', {}).then(disegna).catch(function () {}).then(function () { attesa = false; });
+  if (attesa) return;
+  conferma('Avete letto tutto?', stato && stato.fase === 7 ? 'Confermate al maresciallo di aver letto tutti gli atti: vi farà le sue ultime domande.' : 'Confermate al maresciallo di aver letto tutti gli atti della busta: arriveranno gli atti successivi.', function () {
+    attesa = true; gen++; chiama('/api/letto', {}).then(disegna).catch(errore).then(function () { attesa = false; });
+  });
 };
 $('riprova').onclick = function () { entra(); };
 window.addEventListener('pagehide', esci);
 setInterval(function () { if (!document.hidden) aggiorna(); }, 8000);
 document.addEventListener('visibilitychange', aggiorna);
-if (codice) entra();
+vista();
+if (salvato) entra();
 </script>
 </body></html>
