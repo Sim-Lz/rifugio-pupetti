@@ -54,7 +54,7 @@ header{flex:0 0 auto;display:flex;gap:12px;align-items:center;padding:10px 14px;
 #quesito p{margin:0;font:15px/1.4 var(--serif);color:var(--notte)}
 #apriRisposta{flex:0 0 auto;border:0;border-radius:10px;padding:9px 12px;background:var(--notte);color:#fff;font-weight:650;font-size:14px;line-height:1.15}
 
-#lista{flex:1;overflow-y:auto;padding:12px 12px 8px;scroll-behavior:smooth;
+#lista{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 8px;
   background-image:radial-gradient(rgba(22,33,58,.035) 1px,transparent 1.2px);background-size:16px 16px}
 .m{max-width:86%;margin:6px 0;padding:9px 12px 6px;border-radius:16px;box-shadow:var(--ombra);white-space:pre-wrap;word-wrap:break-word;
   font-size:15.5px;animation:entra .22s ease-out}
@@ -83,14 +83,21 @@ header{flex:0 0 auto;display:flex;gap:12px;align-items:center;padding:10px 14px;
 #invia svg{width:20px;height:20px;margin-left:2px}
 
 /* domande finali: le opzioni della domanda in corso */
-#scelte{background:#fffaf0;border:1px solid #e6d6a8;border-radius:14px;padding:10px;max-height:48vh;overflow-y:auto;box-shadow:var(--ombra)}
-#scelte .t{margin:0 2px 8px;font:15px/1.4 var(--serif);color:var(--notte)}
+/* 23/12: il pannello occupa al massimo il 38% dello schermo; la domanda resta ferma in alto e le opzioni scorrono in un'area propria,
+   così ai messaggi resta più spazio (375×812) */
+#scelte{background:#fffaf0;border:1px solid #e6d6a8;border-radius:14px;padding:8px 10px 6px;max-height:38vh;max-height:38dvh;display:flex;flex-direction:column;box-shadow:var(--ombra)}
+#scelte .t{flex:0 0 auto;margin:0 2px 6px;font:15px/1.35 var(--serif);color:var(--notte)}
+#scelte .ops{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -4px;padding:0 4px;
+  background:linear-gradient(#fffaf0 30%,rgba(255,250,240,0)),linear-gradient(rgba(255,250,240,0),#fffaf0 70%) 0 100%,
+    radial-gradient(farthest-side at 50% 0,rgba(22,33,58,.18),transparent),radial-gradient(farthest-side at 50% 100%,rgba(22,33,58,.18),transparent) 0 100%;
+  background-repeat:no-repeat;background-size:100% 24px,100% 24px,100% 8px,100% 8px;background-attachment:local,local,scroll,scroll}
 #scelte .t small{display:block;font:700 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oroscuro);margin-bottom:2px}
 #scelte button{display:block;width:100%;text-align:left;margin:6px 0;border:1.5px solid #e2d5b3;background:#fff;border-radius:12px;padding:11px 13px;
   font-size:15px;line-height:1.35;transition:border-color .15s,background .15s}
 #scelte button:active{background:#f6efdc;border-color:var(--oro)}
 #scelte button:disabled{opacity:.45}
-#scelte .att{font-size:13px;color:#8a6a2f;margin:4px 2px 0}
+#scelte .att{flex:0 0 auto;font-size:13px;color:#8a6a2f;margin:4px 2px 0}
+#scelte .att:empty{display:none}
 
 /* ---------- foglio (popup dal basso) ---------- */
 .velo{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);background:rgba(14,20,36,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);z-index:20;display:flex;align-items:flex-end;justify-content:center;
@@ -281,8 +288,9 @@ function disegna(s) {
   mostra($('letto'), !!s.letto);
   scelte(s.quiz);
   if (s.regia) regia(s);
-  // in fondo solo alla fine, quando pannelli e pulsanti hanno preso il loro posto
-  if (max !== prima && (giu || visti === 0)) inFondo();
+  // in fondo solo alla fine, quando pannelli e pulsanti hanno preso il loro posto. 23/12: quando arrivano messaggi nuovi si va
+  // sempre in fondo, senza animazione (con lo scorrimento animato i messaggi arrivati a metà restavano sotto)
+  if (max !== prima || (giu && l.scrollHeight - l.scrollTop - l.clientHeight > 1)) inFondo();
   ultimoId = max; visti = s.storico.length;
 }
 
@@ -296,12 +304,13 @@ function scelte(q) {
     sceltaId = chiave; p.innerHTML = '';
     var t = document.createElement('p'); t.className = 't';
     var k = document.createElement('small'); k.textContent = 'Domanda ' + q.k + ' di ' + q.tot; t.appendChild(k); t.appendChild(document.createTextNode(q.testo)); p.appendChild(t);
+    var ops = document.createElement('div'); ops.className = 'ops'; p.appendChild(ops);   // le opzioni scorrono qui dentro
     q.opzioni.forEach(function (o) {
       var b = document.createElement('button'); b.textContent = o[1];
-      b.onclick = function () { rispondi(q, o); }; p.appendChild(b);
+      b.onclick = function () { rispondi(q, o); }; ops.appendChild(b);
     });
     var a = document.createElement('div'); a.className = 'att'; p.appendChild(a);
-    p.scrollTop = 0;
+    ops.scrollTop = 0;
   }
   mostra(p, true);
   clearInterval(timerScelte);
