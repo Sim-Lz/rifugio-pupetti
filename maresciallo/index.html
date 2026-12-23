@@ -65,6 +65,7 @@ header{flex:0 0 auto;display:flex;gap:12px;align-items:center;padding:10px 14px;
 .m.risp::before{content:"Risposta al quesito";display:block;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--oroscuro);margin-bottom:3px}
 .m.effimero{background:#fff7e8;border:1px dashed #d9bf7c;color:#6b5527;font-style:italic}
 .m .o{display:block;text-align:right;font-size:11px;color:var(--grigio);margin-top:3px}
+.m .apri{display:block;margin:8px 0 2px;padding:9px 12px;border-radius:10px;background:var(--notte);color:#fff;text-align:center;font-weight:650;text-decoration:none;font-size:14.5px}
 .m audio{width:100%;min-width:220px;margin:4px 0 4px;height:38px}
 .scrive{display:inline-flex;gap:4px;align-items:center;margin:6px 0;padding:10px 14px;background:#fff;border-radius:16px;border-bottom-left-radius:5px;box-shadow:var(--ombra)}
 .scrive i{width:7px;height:7px;border-radius:50%;background:#b3aa98;animation:salta 1s infinite}
@@ -259,6 +260,7 @@ function bolla(m) {
   d.className = 'm ' + m.da + (m.risposta ? ' risp' : '') + (m.effimero ? ' effimero' : '');
   if (m.audio) { var a = document.createElement('audio'); a.controls = true; a.preload = 'metadata'; a.src = m.audio.charAt(0) === '/' ? API + m.audio : m.audio; d.appendChild(a); }   // «/r/…»: vocale servito dalla chat, solo dalla fase giusta
   d.appendChild(document.createTextNode(m.testo));
+  if (m.link) { var k = document.createElement('a'); k.className = 'apri'; k.href = m.link; k.target = '_blank'; k.rel = 'noopener'; k.textContent = "Apri l'atto"; d.appendChild(k); }
   if (m.da !== 'sistema' && !m.effimero) { var o = document.createElement('span'); o.className = 'o'; o.textContent = ora(m.ora || Date.now()); d.appendChild(o); }
   return d;
 }
