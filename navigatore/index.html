@@ -3265,7 +3265,7 @@ function run(){
   const car=mode==='car', ico=car?'🚗':'🚶';
   document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));
   $('tog').style.display=car?'none':'flex';
-  $('note').textContent=car?'🚗 Tempi in auto, solo su strada. D’inverno la strada per la valle è chiusa alle auto degli ospiti: si parcheggia a valle e si sale in funivia.':'🚶 Tempi a piedi su neve battuta. Gli edifici del Borgo distano tra loro meno di un minuto. Toccate una lettera sulla mappa per sceglierla come partenza o arrivo.';
+  $('note').textContent=car?"🚗 Tempi in auto, solo su strada. D'inverno la strada per la valle è chiusa alle auto degli ospiti: si parcheggia a valle e si sale in funivia.":'🚶 Tempi a piedi su neve battuta. Gli edifici del Borgo distano tra loro meno di un minuto. Toccate una lettera sulla mappa per sceglierla come partenza o arrivo.';
   try{history.replaceState(null,'','?da='+da.value+'&a='+a.value+'&m='+mode);}catch(e){}
   if(da.value===a.value){out.innerHTML='<p class="note">Partenza e arrivo coincidono.</p>';return;}
   const f=PLACES[da.value][1], t=PLACES[a.value][1];
